@@ -150,6 +150,8 @@ Câu trả lời mẫu cho "Bạn dùng AI tool thế nào?" (nối với plan-d
 
 ## 6. Roadmap 4 tuần (14/12/2026 → 10/1/2027)
 
+> Bản tuần tự, dễ theo hơn: [lo-trinh.md](lo-trinh.md). Bảng dưới chỉ để xem theo tuần.
+
 Mỗi ngày ~20 phút ôn câu cũ, còn lại là **code thật trên korean-practice** theo 4 spec. Lý thuyết của mục 5 làm đan vào, dựa trên chính những gì vừa code.
 
 | Tuần | Trọng tâm | Ôn lại (câu đã có) | Thực hành (spec) | Viết / nói (mục 5) |
