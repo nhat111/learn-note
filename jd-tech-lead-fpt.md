@@ -106,7 +106,7 @@ Việc cần làm:
 
 ### 5.2. JPA/Hibernate hands-on 🟡
 
-- [ ] Viết 1 module nhỏ Spring Data JPA (entity `Order` – `OrderItem` `@OneToMany`), bật `spring.jpa.show-sql`/`hibernate.generate_statistics`
+- [ ] Làm theo [spec-korean-practice-jpa.md](spec-korean-practice-jpa.md) (thay cho module `Order` – `OrderItem` tự dựng), bật `spring.jpa.show-sql`/`hibernate.generate_statistics`
 - [ ] Tự tạo N+1 rồi sửa bằng `JOIN FETCH`, `@EntityGraph`, `default_batch_fetch_size`, DTO projection; ghi số query trước/sau (so với C5)
 - [ ] Thử `JOIN FETCH` + `Pageable` với collection, đọc cảnh báo "firstResult/maxResults specified with collection fetch; applying in memory" trong log, hiểu vì sao phải phân trang id trước
 - [ ] Ôn thêm câu chưa có trong repo: entity lifecycle (transient/managed/detached/removed), persistence context và dirty checking, `save()` vs `persist()`/`merge()`, `LazyInitializationException` và Open Session In View
