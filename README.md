@@ -7,3 +7,5 @@ Ghi chú học tập cá nhân.
 - [Phỏng vấn Java + SQL](phong-van-java-sql.md): plan ôn, câu hỏi và bài tập SQL bám theo korean-practice và crypto-signal
 - [Phỏng vấn: dự án công ty](du-an-cong-ty.md): bán lẻ (Shinsegae), Spring + MyBatis + Oracle, xác nhận huỷ, N+1 (**ưu tiên số 1**)
 - [Câu hỏi Java + Spring](cau-hoi-java-spring.md): 76 câu chung (Java core, Spring, transaction, security, test) có gắn mức độ ⭐
+- [Câu hỏi Java + Spring (bản đã review)](cau-hoi-java-spring-reviewed.md): bản trên + phần sửa lỗi và code mẫu bổ sung (31/10)
+- [JD Tech Lead Java (FPT Đà Nẵng)](jd-tech-lead-fpt.md): review bản Copilot, map yêu cầu JD vào câu đã có, phần còn trống (system design, microservices, leadership), roadmap 4 tuần đến 10/1
