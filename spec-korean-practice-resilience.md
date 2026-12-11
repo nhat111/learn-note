@@ -37,6 +37,27 @@ Kiểm tra:   Test với FakeHttpServer cho từng tình huống lỗi; trả l�
 
 ---
 
+## 1b. Chức năng người dùng thấy: **AI ổn định, không tốn tiền oan**
+
+| PR | Người dùng thấy gì |
+|---|---|
+| PR 1 (timeout budget) | Chat AI không còn treo tới vài phút rồi mới báo lỗi; luôn có câu trả lời hoặc thông báo trước khi frontend bỏ cuộc (120 s) |
+| PR 2 (circuit breaker + bulkhead) | Claude đang hỏng: báo **ngay** "AI tạm thời không dùng được, thử lại sau 1 phút" thay vì chờ. Đang có nhiều người dùng AI: "AI đang bận". Đồng bộ tiến độ vẫn chạy trong lúc đó |
+| PR 3 (idempotency) | Mạng chập chờn, bấm gửi lại: không bị 2 câu trả lời trùng, không bị tính tiền 2 lần |
+| PR 4 (2 instance) | Không thấy gì: bài tập hạ tầng, để có số và câu chuyện System Design |
+
+**Frontend** (`src/api/client.ts`, `src/i18n/vi.ts`, `src/pages/AiRoleplayPage.tsx`):
+- PR 2: kind mới `ai_unavailable`, `ai_busy`; đọc `Retry-After` để ghi số giây trong câu báo. Nút gửi khoá lại tới khi hết `Retry-After`.
+- PR 3: `sendRoleplayTurn` (từ spec JPA PR 2) sinh `crypto.randomUUID()` **một lần cho mỗi tin nhắn**, gửi trong header `Idempotency-Key`; bấm "Gửi lại" sau lỗi mạng/timeout thì **dùng lại** key cũ, gõ tin mới thì sinh key mới. Nhận `in_progress` (409): chờ `Retry-After` rồi tự gửi lại 1 lần.
+- Tự kiểm: tắt mạng trong DevTools ngay sau khi bấm gửi, bật lại, bấm "Gửi lại". DB chỉ có 1 cặp turn, log backend chỉ 1 lần gọi Claude.
+
+Phần frontend dùng chung cho mọi PR có mã lỗi mới (làm 1 lần ở PR đầu tiên cần tới):
+- `src/api/client.ts`: thêm giá trị vào `ApiErrorKind`, map `code` → kind trong `request()` (cạnh dòng `ai_disabled`/`ai_failed`).
+- `src/i18n/vi.ts`: thêm câu tiếng Việt vào `vi.backend.errors`. TypeScript sẽ báo lỗi nếu thiếu, vì `apiErrorMessage` tra theo `kind`.
+- Luật CLAUDE.md: chữ trên UI bằng tiếng Việt; mọi lời gọi đi qua `client.ts`; **không có backend thì màn hình vẫn chạy như cũ**.
+
+---
+
 ## 2. PR 1: ngân sách thời gian (timeout budget) + retry đúng chỗ
 
 - Thêm `resilience4j-spring-boot3` + `spring-boot-starter-aop` (annotation của Resilience4j chạy qua proxy: lại là SP12).

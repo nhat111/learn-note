@@ -27,10 +27,31 @@ Mục tiêu:   Chuyển xác thực sang Spring Security (SecurityFilterChain), 
             rate limit cho API gọi AI.
 Ràng buộc:  Frontend hiện tại (gửi X-Access-Key) phải chạy y như cũ. 401 vẫn có header CORS. Mã lỗi giữ dạng
             {error, message}. Không có tài khoản người dùng, không lưu mật khẩu.
-Không làm:  Không làm đăng ký/đăng nhập, không OAuth2 login với Google. Không sửa frontend.
+Không làm:  Không làm đăng ký/đăng nhập, không OAuth2 login với Google. Frontend chỉ sửa cho PR 3 (mục 1b).
 Xong khi:   Test cũ trong ApiIntegrationTest xanh không sửa assertion; test mới cho JWT, role, 429 xanh; CI chạy trên mỗi PR.
 Kiểm tra:   Vẽ được filter chain theo thứ tự thật (in ra từ log DEBUG), trả lời 10 câu ở mục 6.
 ```
+
+---
+
+## 1b. Chức năng người dùng thấy
+
+| PR | Người dùng thấy gì | Loại |
+|---|---|---|
+| PR 0 (CI) | Không thấy gì | Hạ tầng: PR nào làm hỏng test thì bị chặn trước khi merge |
+| PR 1 (filter chain) | Không thấy gì, app chạy y như cũ (đó chính là tiêu chí xong) | Refactor |
+| PR 2 (JWT + role) | Không thấy gì | **Bài tập để học.** App không có tài khoản nên JWT + 2 role là thừa; giữ để trả lời phỏng vấn, ghi rõ điều này trong mô tả PR |
+| PR 3 (rate limit) | **Giới hạn lượt dùng AI**: biết mình còn bao nhiêu lượt, hết lượt thì được báo rõ khi nào dùng lại | ✅ Chức năng thật: bảo vệ tiền API Claude |
+
+**Frontend PR 3** (`src/api/client.ts`, `src/i18n/vi.ts`, `src/pages/AiRoleplayPage.tsx`, `src/components/AiEmailCheck.tsx`):
+- Backend trả header `X-RateLimit-Remaining` trên mọi response AI thành công (nhớ thêm vào `exposedHeaders` của CORS, không thì JS không đọc được: bài B2 lần nữa).
+- `client.ts`: kind mới `rate_limited`; đọc `Retry-After` để báo "Bạn đã dùng hết lượt AI. Thử lại sau {n} phút."
+- Dưới ô chat và ô kiểm tra email: dòng nhỏ "Còn {n} lượt AI trong giờ này". Không có header (backend cũ) thì không hiện.
+
+Phần frontend dùng chung cho mọi PR có mã lỗi mới (làm 1 lần ở PR đầu tiên cần tới):
+- `src/api/client.ts`: thêm giá trị vào `ApiErrorKind`, map `code` → kind trong `request()` (cạnh dòng `ai_disabled`/`ai_failed`).
+- `src/i18n/vi.ts`: thêm câu tiếng Việt vào `vi.backend.errors`. TypeScript sẽ báo lỗi nếu thiếu, vì `apiErrorMessage` tra theo `kind`.
+- Luật CLAUDE.md: chữ trên UI bằng tiếng Việt; mọi lời gọi đi qua `client.ts`; **không có backend thì màn hình vẫn chạy như cũ**.
 
 ---
 

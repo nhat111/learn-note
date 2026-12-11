@@ -6,6 +6,12 @@
 
 ---
 
+## 0. Chức năng người dùng thấy
+
+**Không có.** Nhánh này là đo đạc, không phải tính năng: không merge code đo vào luồng chính ngoài profile `perf` và các bản sửa có số chứng minh (ví dụ index cho API danh sách hội thoại ở P1). Thứ mang ra được là bảng số ở mục 7 để kể khi phỏng vấn. Nếu một bản sửa ở P1–P3 làm màn hình **Lịch sử hội thoại** nhanh hơn thấy rõ, ghi số đó vào mô tả PR như lợi ích cho người dùng.
+
+---
+
 ## 1. Spec 5 dòng
 
 ```
