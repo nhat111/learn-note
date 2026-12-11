@@ -150,14 +150,14 @@ Câu trả lời mẫu cho "Bạn dùng AI tool thế nào?" (nối với plan-d
 
 ## 6. Roadmap 4 tuần (14/12/2026 → 10/1/2027)
 
-Ôn lại câu cũ chỉ để giữ nhịp; thời gian chính dồn vào mục 5.
+Mỗi ngày ~20 phút ôn câu cũ, còn lại là **code thật trên korean-practice** theo 4 spec. Lý thuyết của mục 5 làm đan vào, dựa trên chính những gì vừa code.
 
-| Tuần | Trọng tâm | Ôn lại (câu đã có) | Làm mới (mục 5) |
-|---|---|---|---|
-| 1 (14–20/12) | Điền số + Spring Security + JPA | SP12, SP27–SP35, C2–C7, Q8–Q12 | Điền hết `___` trong du-an-cong-ty.md; 5.2 (module JPA, đo N+1) |
-| 2 (21–27/12) | System Design + Microservices | SP10, SP36, SP38, SP39, Q2, Q3, Q5, B11 | 5.1: 2 bài thiết kế có HLD, trang Monolith vs Microservices, ví dụ Resilience4j |
-| 3 (28/12–3/1) | Oracle + Performance | Q19–Q22, SP29, SP40, J28, J29, S20 | Viết lại N+1 và timeout thành incident report tiếng Anh (5.4) |
-| 4 (4–10/1) | Leadership + mock | Q25–Q28, câu xoáy mục 8 | 5.3: 5 câu chuyện STAR, checklist review; 5.5; mock interview Tech Lead (1 tiếng Việt, 1 tiếng Anh) |
+| Tuần | Trọng tâm | Ôn lại (câu đã có) | Thực hành (spec) | Viết / nói (mục 5) |
+|---|---|---|---|---|
+| 1 (14–20/12) | JPA + `@Transactional` | SP12, SP27–SP31, C2–C7, Q8–Q12 | [spec JPA](spec-korean-practice-jpa.md): progress + roleplay sang Postgres, bảng N+1 | Điền hết `___` trong du-an-cong-ty.md |
+| 2 (21–27/12) | Security + System Design | SP32–SP35, SP10, SP36, SP38, Q2, Q3, Q5, B11 | [spec security](spec-korean-practice-security.md) (21–23/12), [spec resilience](spec-korean-practice-resilience.md) (24–27/12) | 5.1: HLD + trang Monolith vs Microservices, dựa trên bảng "2 instance" |
+| 3 (28/12–3/1) | Performance + Oracle | Q19–Q22, SP29, SP40, J28, J29, S20 | [spec performance](spec-korean-practice-performance.md): k6, thread/heap dump, dựng lại N+1 và `MERGE` trên Oracle | 5.4: incident report + ADR tiếng Anh |
+| 4 (4–10/1) | Leadership + mock | Q25–Q28, câu xoáy mục 8 | Tự review các PR theo checklist, mô tả PR bằng tiếng Anh | 5.3: 5 câu chuyện STAR; 5.5; 2 buổi mock |
 
 Mốc xong:
 - [ ] Không còn `___` trong du-an-cong-ty.md

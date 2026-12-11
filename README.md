@@ -10,3 +10,6 @@ Ghi chú học tập cá nhân.
 - [Câu hỏi Java + Spring (bản đã review)](cau-hoi-java-spring-reviewed.md): bản trên + phần sửa lỗi và code mẫu bổ sung (31/10)
 - [JD Tech Lead Java (FPT Đà Nẵng)](jd-tech-lead-fpt.md): review bản Copilot, map yêu cầu JD vào câu đã có, phần còn trống (system design, microservices, leadership), roadmap 4 tuần đến 10/1
 - [Spec: korean-practice JPA](spec-korean-practice-jpa.md): nhánh `feat/jpa-persistence`, progress + lịch sử roleplay sang Postgres, bài tập N+1, optimistic lock, ranh giới transaction
+- [Spec: korean-practice Security](spec-korean-practice-security.md): CI, `SecurityFilterChain`, JWT + 2 role, rate limit 429
+- [Spec: korean-practice Resilience](spec-korean-practice-resilience.md): ngân sách timeout, retry, circuit breaker, bulkhead, idempotency key, chạy 2 instance
+- [Spec: korean-practice Performance + Oracle](spec-korean-practice-performance.md): k6, `EXPLAIN`, thread/heap dump, dựng lại N+1 và `MERGE` trên Oracle Free
