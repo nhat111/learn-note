@@ -11,6 +11,17 @@ Viết tắt chỗ để mở:
 
 Cách học mỗi bước: tự trả lời câu **Ôn** thành tiếng → mở gợi ý → làm phần **Làm** trên korean-practice → kiểm **Xong khi** → tick ô ở bảng tiến độ cuối file.
 
+**Code xong thì người dùng app thấy gì?** Mỗi PR làm cả backend lẫn một mẩu frontend nhỏ, để PR nào cũng là một chức năng hoàn chỉnh (chi tiết ở mục "Chức năng người dùng thấy" của từng spec):
+
+| Bước | PR | Chức năng trên web học tiếng Hàn |
+|---|---|---|
+| 3 | JPA Phase A | **Đồng bộ tiến độ an toàn** (Cài đặt): không mất khi redeploy, 2 máy cùng sync thì được hỏi thay vì ghi đè |
+| 3, 6 | JPA Phase B | **Lịch sử hội thoại AI** (Luyện hội thoại AI): xem lại và nói tiếp cuộc cũ. Bài N+1 nằm ở API danh sách này |
+| 5 | Security PR 3 | **Giới hạn lượt dùng AI**: "Còn N lượt", hết lượt thì báo khi nào dùng lại |
+| 5 | Security PR 0–2 | Không thấy gì: CI, refactor, JWT/role chỉ để học |
+| 7 | Resilience PR 1–3 | **AI ổn định, không tốn tiền oan**: không treo, báo lỗi nhanh, gửi lại không bị tính 2 lần |
+| 6, 8 | Performance | Không phải chức năng: đo đạc để có số kể khi phỏng vấn |
+
 Thứ tự đi **từ dưới lên**: ngôn ngữ → framework → dữ liệu → API → bảo mật → tối ưu → kiến trúc → leadership. Security đứng sau REST vì phải có API rồi mới có cái để bảo vệ; tối ưu SQL đứng sau JPA vì phải có query rồi mới tối ưu được.
 
 ---

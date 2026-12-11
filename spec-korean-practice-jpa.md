@@ -27,11 +27,38 @@ Mục tiêu:   Lưu progress và lịch sử roleplay vào Postgres bằng Sprin
 Ràng buộc:  DB là tuỳ chọn (profile `db`); không bật thì chạy file store như cũ. Không đổi request/response
             hiện có. Progress vẫn là JSON opaque. Flyway quản lý schema, Hibernate chỉ `validate`.
             Không gọi AI bên trong transaction.
-Không làm:  Không sửa frontend. Không thêm tài khoản/đăng nhập (để nhánh Spring Security). Không tách bảng
+Không làm:  Không sửa frontend ngoài phần ghi ở mục 1b. Không thêm tài khoản/đăng nhập (để nhánh Spring Security). Không tách bảng
             từ JSON progress. Không dùng H2 cho test.
 Xong khi:   Phase A + B merge, `./mvnw test` xanh cả khi có và không có Docker, chạy được trên Render với Neon.
 Kiểm tra:   Test integration với Testcontainers; test đếm số câu SQL; checklist ở mục 6 trả lời được không cần mở code.
 ```
+
+---
+
+## 1b. Chức năng người dùng thấy (mỗi PR = backend + một mẩu frontend)
+
+| PR | Tên chức năng | Người dùng thấy gì |
+|---|---|---|
+| PR 1 (Phase A) | **Đồng bộ tiến độ an toàn** | Ở **Cài đặt**: tiến độ đã tải lên không mất khi Render redeploy. Hai máy cùng tải lên thì máy sau được hỏi thay vì âm thầm ghi đè |
+| PR 2 (Phase B) | **Lịch sử hội thoại AI** | Ở **Luyện hội thoại AI**: danh sách các cuộc hội thoại cũ, bấm vào xem lại và nói tiếp |
+
+**Frontend PR 1** (`src/api/client.ts`, `src/pages/SettingsPage.tsx`, `src/i18n/vi.ts`):
+- `RemoteProgress` thêm `version?: number`. Lưu `version` lần cuối tải lên/tải về vào localStorage (cạnh cài đặt backend trong `src/storage/backend.ts`).
+- `putRemoteProgress(progress, version?)` gửi kèm `version`. Kind mới `conflict` (409).
+- Gặp `conflict`: hiện "Máy khác vừa cập nhật tiến độ lúc {giờ}. Tải bản đó về hay ghi đè bằng bản trên máy này?" với 2 nút. Ghi đè = gửi lại **không có** `version`.
+- Backend cũ (chưa có `version`) vẫn phải chạy: không có field thì không gửi.
+
+**Frontend PR 2** (`src/api/client.ts`, `src/pages/AiRoleplayPage.tsx`, `src/i18n/vi.ts`):
+- Thêm `createRoleplaySession`, `sendRoleplayTurn`, `listRoleplaySessions`, `getRoleplaySession` trong `client.ts`.
+- Màn hình chọn kịch bản thêm khối **"Hội thoại trước đây"**: 20 cuộc gần nhất (kịch bản, số lượt, câu cuối, thời gian), nút "Xem thêm" dùng `page`.
+- Bấm vào 1 cuộc: nạp turns vào `lines`, nói tiếp bằng `sendRoleplayTurn` (backend tự lấy history, frontend không gửi `history` nữa).
+- Backend chưa có các endpoint này (404) hoặc offline: ẩn khối lịch sử, chat vẫn dùng `POST /api/roleplay` như cũ.
+- Đây là chỗ bài N+1 ở mục 3.5 có ý nghĩa thật: API danh sách chính là API màn hình này gọi.
+
+Phần frontend dùng chung cho mọi PR có mã lỗi mới (làm 1 lần ở PR đầu tiên cần tới):
+- `src/api/client.ts`: thêm giá trị vào `ApiErrorKind`, map `code` → kind trong `request()` (cạnh dòng `ai_disabled`/`ai_failed`).
+- `src/i18n/vi.ts`: thêm câu tiếng Việt vào `vi.backend.errors`. TypeScript sẽ báo lỗi nếu thiếu, vì `apiErrorMessage` tra theo `kind`.
+- Luật CLAUDE.md: chữ trên UI bằng tiếng Việt; mọi lời gọi đi qua `client.ts`; **không có backend thì màn hình vẫn chạy như cũ**.
 
 ---
 
