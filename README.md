@@ -8,7 +8,7 @@ Ghi chú học tập cá nhân.
 
 ## Bộ câu hỏi (tra cứu theo mã câu)
 
-- [Câu hỏi Java + Spring (bản đã review)](cau-hoi-java-spring-reviewed.md): mã **J**, **SP**, có phần sửa lỗi và code mẫu (bản chưa review: [cau-hoi-java-spring.md](cau-hoi-java-spring.md))
+- [Câu hỏi Java + Spring (bản đã review)](cau-hoi-java-spring-reviewed.md): mã **J**, **SP**, có phần sửa lỗi và code mẫu
 - [Phỏng vấn: dự án công ty](du-an-cong-ty.md): mã **Q**, bán lẻ (Shinsegae), Spring + MyBatis + Oracle, N+1, câu chuyện timeout
 - [Phỏng vấn Java + SQL](phong-van-java-sql.md): mã **A**, **B**, **S**, **C**, bám theo korean-practice và crypto-signal
 
@@ -23,4 +23,4 @@ Ghi chú học tập cá nhân.
 
 - [JD Tech Lead Java (FPT Đà Nẵng)](jd-tech-lead-fpt.md): review bản Copilot, map yêu cầu JD vào câu đã có, phần còn trống, 15 câu gợi ý, câu hỏi recruiter
 - [Vibe coding hiệu quả cho dev](vibe-coding-hieu-qua.md): quy trình làm việc với AI, skills, nguồn tài liệu
-- [Plan 6 tuần đến 5/12](plan-den-5-12.md): plan cũ (đã hết hạn)
+- [Plan 6 tuần đến 5/12](luu-tru/plan-den-5-12.md): plan cũ, đã hết hạn (thư mục `luu-tru/`)

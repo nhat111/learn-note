@@ -13,7 +13,7 @@ Cách dùng: đọc câu hỏi, **tự trả lời thành tiếng trước**, r�
 
 ## Plan ôn (chạy song song plan 6 tuần)
 
-Khoảng 2–3 tiếng/tuần, lấy từ phần *PV* và *Java* của [plan 6 tuần](plan-den-5-12.md).
+Khoảng 2–3 tiếng/tuần, lấy từ phần *PV* và *Java* của [plan 6 tuần](luu-tru/plan-den-5-12.md).
 
 | Tuần | Java / Spring | SQL | Xong khi |
 |---|---|---|---|
