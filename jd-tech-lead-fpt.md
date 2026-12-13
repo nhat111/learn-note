@@ -58,7 +58,7 @@ Trạng thái: ✅ đã có note và có câu chuyện thật · 🟡 có lý th
 | **Mentoring, leadership** | — | — | ❌ |
 | **Làm việc với khách, stakeholder** | Q25–Q28 | Khách Hàn qua BrSE/comtor | ✅ (dùng thay cho "khách Nhật") |
 | **Tài liệu tiếng Anh** | — | — | ❌ chưa có bài luyện |
-| **AI-assisted development** | [plan-den-5-12.md](plan-den-5-12.md), [vibe-coding-hieu-qua.md](vibe-coding-hieu-qua.md); A1–B12 (korean-practice gọi Claude API) | Dùng Claude Code theo quy trình spec → plan → test → review; bộ eval tuần 3 | ✅ điểm mạnh nhất so với ứng viên khác |
+| **AI-assisted development** | [plan-den-5-12.md](luu-tru/plan-den-5-12.md), [vibe-coding-hieu-qua.md](vibe-coding-hieu-qua.md); A1–B12 (korean-practice gọi Claude API) | Dùng Claude Code theo quy trình spec → plan → test → review; bộ eval tuần 3 | ✅ điểm mạnh nhất so với ứng viên khác |
 | **Bảo mật dữ liệu khi dùng AI** | phần review "String", "Ví dụ dự án"; NDA ở đầu du-an-cong-ty.md | — | 🟡 chuẩn bị 1 câu trả lời (mục 5.5) |
 
 **Kết luận:** nền Java/Spring/Oracle và câu chuyện dự án đã đủ. Ba lỗ hổng lớn đúng với trọng tâm "Tech Lead": **System Design + Microservices**, **Leadership stories**, **JPA hands-on**. Đổ thời gian vào ba chỗ này, không ôn lại Java core từ đầu.

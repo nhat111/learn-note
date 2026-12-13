@@ -129,7 +129,7 @@ Thứ tự đi **từ dưới lên**: ngôn ngữ → framework → dữ liệu 
 
 | Bước | Nội dung | Số ngày | Bắt đầu | Xong | Ghi chú / chỗ còn mờ |
 |---|---|---|---|---|---|
-| 0 | Chuẩn bị | ½ | | ⬜ | |
+| 0 | Chuẩn bị | ½ | 13/12 | ⬜ | CI backend đã thêm 13/12 (`.github/workflows/backend.yml`, nhánh `claude/practical-fermat-xn7cli`, chờ merge + bật branch protection). Còn: 31 chỗ `___` trong du-an-cong-ty.md |
 | 1 | Java core | 2 | | ⬜ | |
 | 2 | Spring Core + Boot | 2 | | ⬜ | |
 | 3 | Transaction + JPA | 4 | | ⬜ | |
