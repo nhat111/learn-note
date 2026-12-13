@@ -3,6 +3,11 @@
 > 11/12/2026. Bù phần **Spring Security** trong [jd-tech-lead-fpt.md](jd-tech-lead-fpt.md) (mục 3: 🟡 thiếu OAuth2 và `SecurityFilterChain` tự viết).
 > Làm sau [spec JPA](spec-korean-practice-jpa.md). Bro tự viết code, AI chỉ giải thích và review.
 
+> **Quy định khi mở PR trên korean-practice** (thêm 13/12): merge vào `master` là lên production ngay, nên mỗi PR làm theo mục "Review guide for every PR" trong `CLAUDE.md` của korean-practice:
+> - Cuối mô tả PR có mục **"Hướng dẫn review"** (tiếng Việt): Tóm tắt · Giả định của test · Đọc file nào · Rủi ro · Kiểm tra sau khi merge · Câu hỏi tự kiểm tra (đáp án trong `<details>`).
+> - Đụng auth, CORS, secret của backend hoặc cách lưu tiến độ (`ProgressStore`, đồng bộ) thì rủi ro là **`cao`**, ghi ngay dòng đầu mô tả PR.
+> - CI **Backend tests** là check bắt buộc trên `master` (bật 13/12): CI đỏ thì không merge, sửa cho xanh chứ không bỏ qua test.
+
 ---
 
 ## 0. Hiện trạng (đọc từ code ngày 11/12)
@@ -56,6 +61,8 @@ Phần frontend dùng chung cho mọi PR có mã lỗi mới (làm 1 lần ở P
 ---
 
 ## 2. PR 0: CI cho backend (nửa ngày, làm trước)
+
+> ✅ **Đã có (13/12):** `.github/workflows/backend.yml` (korean-practice PR #87, #88) chạy trên mọi PR, và branch protection trên `master` đã bắt buộc check "Backend tests". Còn lại để tự học: đọc file workflow và trả lời được vì sao không để bộ lọc `paths` khi check là bắt buộc, vì sao PR `auto/tts` cần `workflow_dispatch`.
 
 `.github/workflows/backend.yml`: chạy khi `backend/**` đổi, `actions/setup-java` (Temurin 21, cache Maven), `./mvnw -B verify`.
 Bật branch protection: cấm merge khi CI đỏ ([vibe-coding-hieu-qua.md](vibe-coding-hieu-qua.md) mục 1).
