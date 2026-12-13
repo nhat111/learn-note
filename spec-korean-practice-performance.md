@@ -4,6 +4,11 @@
 > Làm sau [spec JPA](spec-korean-practice-jpa.md) và [spec resilience](spec-korean-practice-resilience.md) (dùng lại `compose.yaml`).
 > Cần: Docker trên máy bro (Oracle Free cần khoảng 2 GB RAM).
 
+> **Quy định khi mở PR trên korean-practice** (thêm 13/12): merge vào `master` là lên production ngay, nên mỗi PR làm theo mục "Review guide for every PR" trong `CLAUDE.md` của korean-practice:
+> - Cuối mô tả PR có mục **"Hướng dẫn review"** (tiếng Việt): Tóm tắt · Giả định của test · Đọc file nào · Rủi ro · Kiểm tra sau khi merge · Câu hỏi tự kiểm tra (đáp án trong `<details>`).
+> - Đụng auth, CORS, secret của backend hoặc cách lưu tiến độ (`ProgressStore`, đồng bộ) thì rủi ro là **`cao`**, ghi ngay dòng đầu mô tả PR.
+> - CI **Backend tests** là check bắt buộc trên `master` (bật 13/12): CI đỏ thì không merge, sửa cho xanh chứ không bỏ qua test.
+
 ---
 
 ## 0. Chức năng người dùng thấy
